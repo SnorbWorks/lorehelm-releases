@@ -1,9 +1,42 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LoreHelm</title><link rel="stylesheet" href="style.css"></head>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Download LoreHelm</title><meta name="description" content="LoreHelm: Living Tabletop. A TV-table platform for game masters, for Mac and Windows."><link rel="stylesheet" href="style.css">
+<style>
+:root{--bg:#120b24;--panel:#1c1236;--line:#4b3a7d;--text:#f3e8d2;--muted:#b8acd8;--lamp:#e9c46a}
+.logo{display:block;width:min(100%,440px);height:auto;margin:0 auto 18px}.intro{text-align:center}
+.get{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:30px 0 10px}
+.get a{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);text-decoration:none}
+.get a:hover,.get a:focus-visible{border-color:var(--lamp)}.get b{display:block;font-size:19px}.get span{color:var(--muted);font-size:15px}
+.get a.mine{background:var(--lamp);border-color:var(--lamp);color:#1d0f33}.get a.mine span{color:#3a2768}
+</style></head>
 <body><main>
-<h1>LoreHelm: Living Tabletop</h1>
-<p class="muted">A TV-table platform for dungeon masters, for Mac and Windows.</p>
-<div class="card"><p><b>Download:</b> the latest Mac and Windows builds are on the <a href="https://github.com/SnorbWorks/lorehelm-releases/releases/latest">releases page</a>. Once installed, LoreHelm updates itself.</p></div>
+<div class="intro"><h1><img class="logo" src="logo.webp" width="1105" height="588" alt="LoreHelm"></h1>
+<p>The living tabletop for a real table. Your TV becomes the map; the minis, dice and paper are yours.</p></div>
+<div class="get">
+<a data-for="mac-arm" href="https://github.com/SnorbWorks/lorehelm-releases/releases/latest"><b>Mac, Apple chip</b><span>M1 or newer</span></a>
+<a data-for="mac-intel" href="https://github.com/SnorbWorks/lorehelm-releases/releases/latest"><b>Mac, Intel</b><span>Older Macs</span></a>
+<a data-for="win" href="https://github.com/SnorbWorks/lorehelm-releases/releases/latest"><b>Windows</b><span>64-bit</span></a>
+</div>
+<p class="muted" id="ver">Always the newest version. Once installed, LoreHelm offers updates itself.</p>
+<h2>Installing on a Mac</h2>
+<ol><li>To see which Mac you have, open the Apple menu and choose About This Mac. It says either Apple M1, M2 and so on, or Intel.</li><li>Open the download and drag LoreHelm into Applications.</li></ol>
+<h2>Installing on Windows</h2>
+<ol><li>Open the download and follow the steps.</li><li>If Windows says it protected your PC, choose More info, then Run anyway.</li></ol>
 <h2>LoreHelm Capture for iPhone</h2>
 <p>Photograph real objects and surfaces and send them straight into LoreHelm. <a href="capture/">Help and support</a> · <a href="capture/privacy/">Privacy policy</a></p>
 <footer>© 2026 Million Dollar Ideas. All rights reserved.</footer>
-</main></body></html>
+</main>
+<script>
+// Point each button at the newest build. If GitHub cannot be reached, the buttons still open the releases page.
+(async () => {
+  const ends = { 'mac-arm': 'apple chip dmg', 'mac-intel': 'intel dmg', win: 'setup for windows exe' };
+  if (/Windows/.test(navigator.userAgent)) document.querySelector('[data-for=win]').classList.add('mine');
+  try {
+    const r = await fetch('https://api.github.com/repos/SnorbWorks/lorehelm-releases/releases/latest'); if (!r.ok) return;
+    const rel = await r.json(), words = n => n.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    for (const [k, end] of Object.entries(ends)) {
+      const f = rel.assets.find(a => words(a.name).endsWith(end)); if (!f) continue;
+      const a = document.querySelector(`[data-for=${k}]`); a.href = f.browser_download_url; a.querySelector('span').textContent += ` · ${Math.round(f.size / 1e6)} MB`;
+    }
+    document.getElementById('ver').textContent = `Version ${rel.tag_name.replace(/^v/, '')}. Once installed, LoreHelm offers updates itself.`;
+  } catch {}
+})();
+</script></body></html>
